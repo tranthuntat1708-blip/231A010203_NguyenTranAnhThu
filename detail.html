@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết sản phẩm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Chi tiết điện thoại</h1>
+  <nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="cart.html">Giỏ hàng</a>
+  </nav>
+</header>
+
+<div class="detail-box">
+  <img id="image">
+  <div>
+    <h2 id="name"></h2>
+    <p class="price" id="price"></p>
+
+    <table class="spec-table">
+      <tr><th>Màn hình</th><td id="screen"></td></tr>
+      <tr><th>Chip</th><td id="chip"></td></tr>
+      <tr><th>RAM</th><td id="ram"></td></tr>
+      <tr><th>ROM</th><td id="storage"></td></tr>
+      <tr><th>Pin</th><td id="battery"></td></tr>
+    </table>
+
+    <button onclick="addToCart()">🛒 Thêm vào giỏ</button>
+  </div>
+</div>
+
+<script src="js/detail.js"></script>
+</body>
+</html>

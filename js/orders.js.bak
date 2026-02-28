@@ -1,0 +1,26 @@
+let orders = JSON.parse(localStorage.getItem("orderHistory")) || [];
+let list = document.getElementById("order-list");
+
+if (orders.length === 0) {
+  list.innerHTML = "<p>Chưa có đơn hàng nào.</p>";
+} else {
+  list.innerHTML = orders.map(order => `
+    <div class="admin-card">
+      <h3>Mã đơn: ${order.id}</h3>
+      <p>Ngày đặt: ${order.date}</p>
+
+      ${order.items.map(item => `
+        <p>
+          ${item.name} 
+          x${item.quantity} 
+          - ${(item.price * item.quantity).toLocaleString()} VNĐ
+        </p>
+      `).join("")}
+
+      <hr>
+      <p>Tạm tính: ${order.subtotal.toLocaleString()} VNĐ</p>
+      <p>Phí ship: ${order.shipping.toLocaleString()} VNĐ</p>
+      <h3>Tổng tiền: ${order.total.toLocaleString()} VNĐ</h3>
+    </div>
+  `).join("");
+}

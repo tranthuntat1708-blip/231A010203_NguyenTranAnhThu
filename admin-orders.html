@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý đơn hàng</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>📦 Quản lý đơn hàng</h1>
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <a href="index.html">Trang chủ</a>
+    <a href="login.html">Đăng xuất</a>
+  </nav>
+</header>
+
+<div style="padding:30px">
+
+  <!--  Bộ lọc + tìm kiếm -->
+  <div class="admin-card" style="margin-bottom:20px;">
+    <h3>Tìm kiếm & Lọc đơn hàng</h3>
+
+    <input 
+      type="text" 
+      id="searchOrder" 
+      placeholder="Tìm theo mã đơn..."
+      oninput="applyFilter()"
+      style="margin-right:10px;padding:8px;width:250px;"
+    >
+
+    <select 
+      id="filterStatus" 
+      onchange="applyFilter()"
+      style="padding:8px;"
+    >
+      <option value="all">Tất cả trạng thái</option>
+      <option value="Chờ xác nhận">Chờ xác nhận</option>
+      <option value="Đã xác nhận">Đã xác nhận</option>
+      <option value="Đang giao">Đang giao</option>
+      <option value="Hoàn thành">Hoàn thành</option>
+      <option value="Đã hủy">Đã hủy</option>
+    </select>
+  </div>
+
+  <!-- Thống kê -->
+  <div id="stats" style="margin-bottom:20px;"></div>
+
+  <!-- Danh sách đơn -->
+  <div id="admin-order-list"></div>
+
+</div>
+
+<script src="js/admin-orders.js" defer></script>
+
+</body>
+</html>
